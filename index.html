@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinta Sangre - Tattoo Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=UnifrakturMaguntia&family=Oswald:wght@700&display=swap" rel="stylesheet" rel="stylesheet">
+    <style>
+        
+        
+        /* Fuente clásica de GTA */
+        @font-face {
+            font-family: 'Pricedown';
+            src: url('https://fonts.cdnfonts.com/s/14810/pricedown bl.woff') format('woff');
+        }
+        .texto-negocio h2 {
+    font-family: 'UnifrakturMaguntia', cursive !important;
+    color: #f7f7f7 !important; /* Negro */
+    font-size: clamp(2.5rem, 10vw, 4.5rem) !important;
+    text-transform: none !important;
+    line-height: 1;
+    letter-spacing: 2px;
+    -webkit-text-stroke: 1.5px #000000; /* Borde blanco */
+    filter: drop-shadow(4px 4px 0px rgba(255, 255, 255, 0.4));
+    margin: 0;
+}
+@font-face {
+    font-family: 'Pricedown';
+    src: url('https://fonts.cdnfonts.com/s/14810/pricedown bl.woff') format('woff');
+    font-display: swap; /* ESTO HACE QUE EL TEXTO CARGUE AL INSTANTE */
+}
+/* Contenedor de la patrulla MODIFICADO */
+.patrulla-box {
+    position: fixed; /* Usamos 'fixed' para que se quede ahí aunque bajes con el scroll */
+    top: 20px;       /* Distancia desde arriba */
+    right: 20px;     /* ¡Aquí está el cambio! Se pega a la derecha */
+    
+    /* Eliminamos el left y el transform anterior para que no interfieran */
+    left: auto; 
+    transform: none; 
+
+    width: 120px;
+    height: 30px;
+    background: #111;
+    border: 2px solid #333;
+    border-radius: 5px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    z-index: 999; /* Un número alto para que siempre esté por encima de todo */
+}
+
+/* El resto de tu código (sirena, rojo, azul y keyframes) se mantiene igual */
+.sirena {
+    flex: 1;
+    height: 100%;
+    opacity: 0.3;
+}
+
+.rojo { background-color: #ff0000; animation: flash-rojo 0.2s infinite; }
+.azul { background-color: #0000ff; animation: flash-azul 0.2s infinite; animation-delay: 0.1s; }
+
+@keyframes flash-rojo {
+    0%, 100% { opacity: 0.1; box-shadow: none; }
+    50% { opacity: 1; box-shadow: -5px 0 20px #ff0000; }
+}
+
+@keyframes flash-azul {
+    0%, 100% { opacity: 0.1; box-shadow: none; }
+    50% { opacity: 1; box-shadow: 5px 0 20px #0000ff; }
+}
+
+/* Ajuste para celular */
+@media (max-width: 480px) {
+    .patrulla-box {
+        width: 100px; /* Un poco más pequeña en móvil */
+        height: 25px;
+    }
+}
+
+/* --- COPIA ESTO EN EL <style> DE TU OTRA PÁGINA --- */
+body {
+    background-color: #000 !important;
+    background-attachment: fixed !important;
+    
+    /* Las imágenes X y V con el filtro de claridad */
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), 
+        url('https://www.transparenttextures.com/patterns/asfalt-dark.png'),
+        url('tintasangre/fondo/x.jfif'), 
+        url('tintasangre/fondo/l.jfif') !important;
+
+    background-repeat: no-repeat, repeat, no-repeat, no-repeat !important;
+    
+    /* Posición: Una a la izquierda y otra a la derecha */
+    background-position: 
+        center, 
+        center, 
+        top 15% left 2%, 
+        bottom 15% right 2% !important;
+
+    /* Tamaño de las imágenes */
+    background-size: 
+        cover, 
+        auto, 
+        450px, 
+        450px !important;
+}
+
+/* Ajuste automático para que en Celular no tapen el texto */
+@media (max-width: 480px) {
+    body {
+        background-size: cover, auto, 400px, 400px !important;
+        background-position: 
+            center, 
+            center, 
+            top 5% left -100px, 
+            bottom 10% right -100px !important;
+    }
+}
+
+/* Esto asegura que los bloques de la página dejen ver el fondo */
+section, main, .container, div[class*="content"] {
+    background-color: transparent !important;
+}
+
+        #galeria h2 {
+    font-family: 'UnifrakturMaguntia', cursive !important;
+    color: #ce5959 !important; /* Letras Negras */
+    font-size: clamp(2.5rem, 8vw, 4rem) !important;
+    text-transform: none !important;
+    -webkit-text-stroke: 1.5px #ce5959; /* Borde blanco */
+    filter: drop-shadow(3px 3px 0px rgba(255, 255, 255, 0.5));
+    border-bottom: none !important; /* Limpio sin la raya verde */
+    margin-bottom: 30px;
+}
+
+        .tinta-sangre-content h2 {
+    font-family: 'UnifrakturMaguntia', cursive !important;
+    color: #ffffff !important; /* Letras Negras */
+    font-size: clamp(2.5rem, 10vw, 4.5rem) !important;
+    text-transform: none !important;
+    -webkit-text-stroke: 1px #ffffff; /* Borde fino blanco para legibilidad */
+    filter: drop-shadow(2px 2px 0px rgba(255, 255, 255, 0));
+    letter-spacing: 0px !important;
+    margin-bottom: 5px !important;
+}
+        .titulo-gta {
+    font-family: 'UnifrakturMaguntia', cursive !important;
+    text-transform: none !important; /* Estilo San Andreas clásico */
+    font-size: clamp(3.5rem, 18vw, 9.5rem) !important;
+    letter-spacing: 0px !important;
+    -webkit-text-stroke: 2px var(--blanco); /* Borde más fino para que sea entendible */
+    filter: drop-shadow(5px 5px 0px #000);
+}
+        
+
+    
+
+        :root {
+            --gta-verde: #ff0000;
+            --gta-amarillo: #ffffff;
+            --gta-negro-fondo: #00000000;
+            --blanco: #ffffff;
+            --rojo-freepik: #ff1919;
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--gta-negro-fondo);
+            color: #ccc;
+            line-height: 1.6;
+            overflow-x: hidden;
+            text-transform: uppercase; 
+        }
+
+        /* --- TÍTULO PRINCIPAL ESTILO FREEPIK --- */
+        .titulo-gta {
+            font-family: 'Pricedown', sans-serif;
+            font-size: clamp(3.5rem, 16vw, 9rem); 
+            color: var(--rojo-freepik);
+            margin: 0;
+            line-height: 0.9;
+            letter-spacing: -2px;
+            paint-order: stroke fill;
+            -webkit-text-stroke: 6px var(--blanco);
+            filter: drop-shadow(6px 6px 0px #000);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- MÁQUINA DE TATUAR ANIMADA (COLORES VISIBLES) --- */
+        .tattoo-machine-sticker {
+            width: 100px;
+            height: auto;
+            position: absolute;
+            top: -60px;
+            right: -30px;
+            /* Filtro para resaltar colores y darle borde tipo sticker */
+            filter: drop-shadow(4px 4px 0px white);
+            animation: vibracionTatuaje 0.08s infinite alternate;
+            z-index: 3;
+            transform: rotate(-15deg);
+        }
+
+        @keyframes vibracionTatuaje {
+            0% { transform: rotate(-15deg) translate(0, 0); }
+            100% { transform: rotate(-13deg) translate(2px, 2px); }
+        }
+        #ubicacion h2 {
+    font-family: 'UnifrakturMaguntia', cursive !important;
+    color: #ce5959 !important; /* Letras Negras */
+    font-size: clamp(2.5rem, 8vw, 4rem) !important;
+    text-transform: none !important;
+    -webkit-text-stroke: 1.5px #ce5959; /* Borde blanco para que resalte */
+    filter: drop-shadow(3px 3px 0px rgba(230, 68, 68, 0.5));
+    border-bottom: none !important; /* Quitamos la línea verde para que luzca más el estilo gótico */
+    margin-bottom: 20px;
+}
+
+        /* --- SUBTÍTULOS ESTILO GTA CLAROS --- */
+        h2 {
+            font-family: 'Pricedown', sans-serif !important;
+            color: var(--blanco) !important;
+            font-size: clamp(2rem, 7vw, 3rem) !important;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0px #ffffff;
+            border-bottom: 4px solid var(--gta-verde);
+            display: inline-block;
+            margin-bottom: 40px;
+        }
+
+        .hero {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.3), rgba(116, 51, 51, 0.473)),
+                url('tintasangre/Captura.PNG');
+            background-size: contain; 
+            background-repeat: no-repeat; 
+            background-position: center top; 
+            background-color: var(--gta-negro-fondo); 
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-sizing: border-box;
+            border-bottom: 8px solid var(--blanco);
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .hero { height: 60vh; background-position: center; }
+            .titulo-gta { -webkit-text-stroke: 4px var(--blanco); }
+            .tattoo-machine-sticker { width: 70px; top: -40px; right: -10px; }
+        }
+
+        .subtitulo-hero {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1rem, 4vw, 1.8rem);
+            letter-spacing: 6px;
+            color: var(--gta-verde);
+            background: rgba(53, 51, 51, 0.877);
+            padding: 5px 20px;
+            margin-top: 15px;
+            border: 2px solid var(--gta-verde);
+        }
+
+        .menu-hamburguesa {
+    position: fixed;
+    top: 15px; 
+    /* CAMBIADO: De right a left */
+    left: 15px; 
+    right: auto; /* Asegura que no se estire si queda algún residuo de right */
+    z-index: 1001;
+    background-color: var(--blanco);
+    color: #000;
+    padding: 10px 20px;
+    border: 3px solid #000;
+    cursor: pointer;
+    font-family: 'Pricedown', sans-serif;
+    font-size: 1.2rem;
+}
+
+.nav-overlay {
+    position: fixed;
+    top: 0; 
+    /* CAMBIADO: De right a left para que el panel salga del otro lado */
+    left: -100%; 
+    right: auto;
+    width: 280px; 
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    z-index: 1000;
+    transition: 0.4s;
+    display: flex;
+    flex-direction: column;
+    padding-top: 80px;
+    /* OPCIONAL: Cambia el borde de la izquierda a la derecha para que se vea el filo */
+    border-right: 5px solid var(--gta-verde);
+    border-left: none;
+}
+
+/* CAMBIADO: Al activarse, se pega al borde izquierdo */
+.nav-overlay.active { 
+    left: 0; 
+}
+
+.nav-overlay a {
+    color: white;
+    text-decoration: none;
+    padding: 20px 30px;
+    font-size: 1.5em;
+    font-family: 'Pricedown', sans-serif;
+    border-bottom: 1px solid #222;
+}
+
+        section { padding: 60px 15px; max-width: 1200px; margin: 0 auto; text-align: center; }
+
+        .perfiles-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; }
+
+        .perfil-card {
+            background-color: #000;
+            border: 4px solid var(--blanco);
+            padding: 30px;
+            width: 280px;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.5);
+        }
+
+        .perfil-card img {
+            width: 140px; height: 140px;
+            border: 4px solid var(--gta-verde);
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .btn-contacto-artista {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: var(--gta-verde);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .gta-sa-card {
+            background: rgba(30, 102, 184, 0.247);
+            border: 5px solid var(--blanco);
+            padding: 30px;
+            max-width: 550px;
+            margin: 0 auto;
+            box-shadow: 15px 15px 0px #6b6464;
+        }
+
+        .entrada-form-sa {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid #fff;
+            color: white;
+            padding: 12px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        .btn-enviar-sa {
+            width: 100%;
+            padding: 20px;
+            background: var(--blanco);
+            color: #000000;
+            border: none;
+            font-family: 'Pricedown', sans-serif;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .carrusel-360-container {
+            width: 100%; height: 200px;
+            overflow: hidden;
+            background: #3f3e3ed0;
+            border: 4px solid var(--blanco);
+            display: flex;
+            align-items: center;
+        }
+
+        .carrusel-track { display: flex; animation: scroll 25s linear infinite; }
+        .carrusel-item { width: 150px; height: 150px; margin: 0 10px; flex-shrink: 0; }
+        .carrusel-item img { width: 100%; height: 100%; object-fit: cover; border: 2px solid white; }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .galeria-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        @media (min-width: 768px) { .galeria-grid { grid-template-columns: repeat(4, 1fr); } }
+        .galeria-item img { width: 100%; height: 200px; object-fit: cover; border: 3px solid var(--blanco); }
+
+        .mapa-container {
+            height: 350px;
+            border: 5px solid var(--blanco);
+            margin-top: 20px;
+            filter: grayscale(100%) invert(90%);
+        }
+
+        footer { padding: 40px 20px; background: #5c5757; border-top: 6px solid var(--gta-verde); text-align: center; }
+        .respect-text { font-family: 'Pricedown', sans-serif; color: var(--gta-amarillo); font-size: 2rem; }
+
+        .whatsapp-float {
+            position: fixed; bottom: 20px; right: 20px;
+            width: 65px; height: 65px;
+            background-color: #25d366;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 2000;
+            animation: rebote 1.8s infinite;
+        }
+        .whatsapp-float img { width: 38px; height: 38px; }
+
+        @keyframes rebote {
+            0%, 40%, 80%, 100% { transform: translateY(0); }
+            20% { transform: translateY(-10px); }
+        }
+        /* Contenedor principal de la infografía */
+.tarjeta-gta-tattoo {
+    position: relative;
+    width: 90%;
+    max-width: 650px;
+    margin: 20px auto;
+    background:#fffefed0; /* Fondo Negro */
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px; /* Grosor del borde rojo */
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+}
+
+/* Animación del borde rojo dando vueltas */
+.tarjeta-gta-tattoo::before {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 400%;
+    background: conic-gradient(transparent, #ff0000, transparent 25%);
+    animation: girarBorde 3s linear infinite;
+}
+
+/* Interior de la tarjeta */
+.interior-tarjeta {
+    position: relative;
+    background: #000000a2;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap; /* Para que se adapte a celular */
+    align-items: center;
+    padding: 15px;
+    gap: 15px;
+}
+
+/* El GIF de la máquina */
+.maquina-gif {
+    flex: 1;
+    min-width: 120px;
+    display: flex;
+    justify-content: center;
+}
+
+.maquina-gif img {
+    width: 210px;
+    filter: drop-shadow(0 0 8px #ff0000); /* Brillo rojo en la máquina */
+}
+
+/* Texto estilo GTA */
+.texto-negocio {
+    flex: 2;
+    min-width: 200px;
+}
+
+.texto-negocio h2 {
+    color: #ff0000; /* Título Rojo */
+    font-family: 'Arial Black', sans-serif;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    font-style: italic;
+    margin: 0;
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+.texto-negocio p {
+    color: #fff; /* Letras blancas resaltadas */
+    font-family: 'Impact', sans-serif;
+    font-size: 1rem;
+    margin-top: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+@keyframes girarBorde {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Ajuste móvil */
+@media (max-width: 480px) {
+    .interior-tarjeta {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+    :root {
+        --primary: #00d4ff;
+        --img-width: 220px;
+        --img-height: 130px;
+        --radius: 300px;
+    }
+
+    /* Contenedor principal con profundidad */
+    .carousel-container-pro {
+        height: 500px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 2000px;
+        overflow: hidden;
+        background: transparent;
+    }
+
+    .carousel-3d {
+        position: relative; 
+        width: var(--img-width); 
+        height: var(--img-height);
+        transform-style: preserve-3d;
+        transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        cursor: grab;
+    }
+
+    .carousel-3d:active { cursor: grabbing; }
+
+    .item {
+        position: absolute;
+        width: 100%; height: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 2px solid rgba(255,255,255,0.1);
+        transition: transform 0.20s, box-shadow 0.5s, border-color 0.5s;
+        background: #ff000067;
+    }
+
+    /* Posiciones iniciales */
+    .item:nth-child(1) { transform: rotateY(0deg) translateZ(var(--radius)); }
+    .item:nth-child(2) { transform: rotateY(60deg) translateZ(var(--radius)); }
+    .item:nth-child(3) { transform: rotateY(120deg) translateZ(var(--radius)); }
+    .item:nth-child(4) { transform: rotateY(180deg) translateZ(var(--radius)); }
+    .item:nth-child(5) { transform: rotateY(240deg) translateZ(var(--radius)); }
+    .item:nth-child(6) { transform: rotateY(300deg) translateZ(var(--radius)); }
+
+    /* Efecto de enfoque en la imagen frontal */
+    .item.focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 40px var(--primary);
+        z-index: 100;
+        transform: scale(1.2) rotateY(var(--rot)) translateZ(var(--radius)) !important;
+    }
+
+    .item img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+    /* Adaptación para Celulares */
+    @media (max-width: 768px) {
+        :root {
+            --img-width: 160px;
+            --img-height: 100px;
+            --radius: 180px;
+        }
+        .carousel-container-pro { height: 400px; }
+    }
+    /* Añade esto a tu <style> existente */
+.galeria-item img:hover {
+    filter: grayscale(1) brightness(0.5) contrast(1.2);
+    transition: 0.5s;
+}
+
+/* Opcional: Un mensaje flotante que diga "WASTED" al hacer hover */
+.galeria-item {
+    position: relative;
+}
+
+.galeria-item:hover::after {
+    content: "WASTED";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-10deg);
+    font-family: 'Pricedown', sans-serif;
+    color: #e74c3c;
+    font-size: 2rem;
+    -webkit-text-stroke: 1px #fff;
+    z-index: 10;
+    pointer-events: none;
+}
+html, body {
+    overflow-x: hidden; /* Bloquea el movimiento lateral */
+    width: 100%;
+    position: relative;
+    touch-action: pan-y; /* Permite subir y bajar pero no pellizcar/zoom */
+    margin: 0;
+    padding: 0;
+}
+
+* {
+    box-sizing: border-box; /* Evita que los bordes ensanchen la página */
+}
+.subtitulo-lettering {
+    font-family: 'Pacifico', cursive !important;
+    font-size: clamp(1.8rem, 5vw, 3rem) !important;
+    text-transform: none !important; /* El lettering se ve mejor en minúsculas/mayúsculas mixtas */
+    background: linear-gradient(to bottom, #ffffff 0%, #d4af37 50%, #8a6d3b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.8));
+    margin-top: 10px;
+    display: block;
+    letter-spacing: 1px !important;
+}
+body {
+    /* Mantiene las imágenes fijas para que no se muevan al bajar */
+    background-attachment: fixed;
+    
+    /* Aquí pones los 7 links de tus imágenes */
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), /* Esto crea el efecto marca de agua (oscurece) */
+        url('tintasangre\fondo\x.jfif'), 
+        url('tintasangre\fondo\v.webp'), 
+        url('gta3.jpg'), 
+        url('gta4.jpg'), 
+        url('gta5.jpg'), 
+        url('gta6.jpg'), 
+        url('gta7.jpg');
+
+    /* Ajuste para que se repartan verticalmente */
+    background-position: 
+        center,
+        top center, 
+        center center, 
+        bottom center,
+        top right,
+        top left,
+        bottom right,
+        bottom left;
+
+    background-size: 
+        cover, 
+        40%, 40%, 40%, 40%, 40%, 40%, 40%; /* Tamaño de marca de agua */
+    
+    background-repeat: no-repeat;
+    
+    /* Asegúrate de que el fondo sea negro por si las imágenes tardan en cargar */
+    background-color: #000 !important; 
+}
+
+/* Ajuste para Celular: las hace un poco más grandes para que se vean tras las cartas */
+@media (max-width: 768px) {
+    body {
+        background-size: cover, 80%, 80%, 80%, 80%, 80%, 80%, 80%;
+    }
+}
+
+
+</style>
+    </style>
+</head>
+<body>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <a href="https://wa.me/593987429334" class="whatsapp-float" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"></a>
+
+    <div class="menu-hamburguesa" id="btnMenu">MENU</div>
+
+    <nav class="nav-overlay" id="navMenu">
+        <a href="#" onclick="toggleMenu()">INICIO</a>
+        <a href="#artistas" onclick="toggleMenu()">ARTISTAS</a>
+        <a href="#asesoria" onclick="toggleMenu()">ASESORÍA</a>
+        <a href="#galeria" onclick="toggleMenu()">GALERÍA</a>
+        <a href="#ubicacion" onclick="toggleMenu()">UBICACIÓN</a>
+    </nav>
+    <div class="patrulla-box">
+    <div class="sirena rojo"></div>
+    <div class="sirena azul"></div>
+    <div class="sirena rojo"></div>
+    <div class="sirena azul"></div>
+</div>
+
+    <header class="hero">
+        <div style="position: relative;">
+            <img src="https://cdn-icons-png.flaticon.com/512/1154/1154861.png" class="tattoo-machine-sticker" alt="Máquina Tatuar">
+            <h1 class="titulo-gta">Tinta Sangre</h1>
+        </div>
+        <p class="subtitulo-hero">STUDIO DE TATUAJES CORAZÓN POPULAR</p>
+    </header>
+
+    <div class="wanted-stars">
+    <span>★</span><span>★</span><span>★</span><span>★</span><span class="star-empty">★</span>
+</div>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+    .wanted-stars {
+        position: fixed;
+        top: 30px;
+        right: 20px; /* Ajustado para que no tape el menú */
+        z-index: 999;
+        font-size: 2.5rem;
+        color: #000;
+        text-shadow: 2px 2px 0px #1a1818, -2px -2px 0px #4e4646, 2px -2px 0px #fff, -2px 2px 0px #fff;
+        letter-spacing: 5px;
+        animation: focusStar 2s infinite ease-in-out;
+    }
+    
+     .star-empty {
+        color: rgba(0,0,0,0.2);
+    }
+
+    @keyframes focusStar {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    @media (max-width: 768px) {
+        .wanted-stars { font-size: 1.5rem; top: 15px; right: 850px; }
+    }
+    section h2 {
+    font-family: 'UnifrakturMaguntia', cursive !important;
+    color: #ce5959 !important; /* Letras Negras */
+    font-size: clamp(2.5rem, 8vw, 4rem) !important;
+    text-transform: none !important;
+    -webkit-text-stroke: 1.5px #ce5959; /* Borde blanco */
+    filter: drop-shadow(3px 3px 0px rgba(255, 7, 7, 0.349));
+    border-bottom: none !important; /* Estilo gótico limpio */
+    margin-bottom: 20px;
+}
+/* Asegúrate de aplicar esto a las imágenes dentro de .carousel-3d .item */
+.carousel-3d .item img {
+    width: 100%;
+    height: 100%;
+    /* Muestra la imagen completa sin recortar */
+    object-fit: contain; 
+    /* Fondo negro para llenar los espacios vacíos */
+    background-color: black; 
+    display: block; /* Opcional, ayuda a la alineación */
+}
+</style>
+
+    <div class="carousel-container-pro">
+    <div class="carousel-3d" id="carousel">
+        <div class="item" style="--i:7"><img src="tintasangre\car1\c1.jpeg"></div>
+        <div class="item" style="--i:8"><img src="tintasangre\car1\c2.jpeg"></div>
+        <div class="item" style="--i:7"><img src="tintasangre\car1\c3.jpeg"></div>
+        <div class="item" style="--i:7"><img src="tintasangre\car1\c4.jpeg"></div>
+        <div class="item" style="--i:8"><img src="tintasangre\car1\c5.jpeg"></div>
+        <div class="item" style="--i:7"><img src="tintasangre\car1\c6.jpeg"></div>
+        <div class="item" style="--i:8"><img src="tintasangre\car1\c7.jpeg"></div>
+        <div class="item" style="--i:9"><img src="tintasangre\car1\c8.jpeg"></div>
+        <div class="item" style="--i:10"><img src="tintasangre\car1\c9.jpeg"></div>
+        <div class="item" style="--i:9"><img src="tintasangre\car1\c10.jpeg"></div>
+        <div class="item" style="--i:10"><img src="tintasangre\car1\c11.jpeg"></div>
+        <div class="item" style="--i:8"><img src="tintasangre\car1\c12.jpeg"></div>
+        <div class="item" style="--i:9"><img src="tintasangre\car1\c14.jpeg"></div>
+        <div class="item" style="--i:10"><img src="tintasangre\car1\c12.jpeg"></div>
+        <div class="item" style="--i:9"><img src="tintasangre\car1\c11.jpeg"></div>
+        <div class="item" style="--i:10"><img src="tintasangre\car1\c14.jpeg"></div>
+        
+    </div>
+</div>
+
+    
+<section>
+        <h2>Trabajos Recientes</h2>
+        <div class="carrusel-360-container">
+            <div class="carrusel-track">
+                <div class="carrusel-item"><img src="tintasangre\Nueva carpeta\WhatsApp Image 2026-02-02 at 3.10.20 PM.jpeg"></div>
+                <div class="carrusel-item"><img src="tintasangre\Nueva carpeta\WhatsApp Image 2026-02-02 at 3.10.21 PM (2).jpeg"></div>
+                <div class="carrusel-item"><img src="tintasangre\Nueva carpeta\WhatsApp Image 2026-02-02 at 3.10.21 PM (3).jpeg"></div>
+                <div class="carrusel-item"><img src="tintasangre\Nueva carpeta\WhatsApp Image 2026-02-02 at 3.10.21 PM.jpeg"></div>
+                <div class="carrusel-item"><img src="tintasangre\Nueva carpeta\WhatsApp Image 2026-02-02 at 3.10.23 PM (1).jpeg"></div>
+                <div class="carrusel-item"><img src="tintasangre\Nueva carpeta\WhatsApp Image 2026-02-02 at 3.10.23 PM (3).jpeg"></div>
+                <div class="carrusel-item"><img src="tintasangre\Nueva carpeta\WhatsApp Image 2026-02-02 at 3.10.23 PM (4).jpeg"></div>
+                <div class="carrusel-item"><img src="tintasangre\Nueva carpeta\WhatsApp Image 2026-02-02 at 3.10.26 PM.jpeg"></div>
+                <div class="carrusel-item"><img src="tintasangre\images (14).jfif"></div>
+            </div>
+        </div>
+    </section>
+    
+
+    <section id="artistas">
+    <h2>Nuestros Artistas</h2>
+    <div class="perfiles-grid">
+        <div class="perfil-card">
+            <div class="perfil-img-container">
+                <img src="tintasangre\perfiles\ad0edc38-3b9d-4526-b498-61a888f6cd37.jpg" alt="Luis">
+            </div>
+            <h3>Luis Acosta | luisacostattoo</h3>
+            <p>Artista con amplia trayectoria</p>
+            <a href="https://wa.me/593984255526" target="_blank" class="btn-contacto-artista">CONTACTAR A LUIS</a>
+        </div>
+
+        <div class="perfil-card">
+            <div class="perfil-img-container">
+                <img src="tintasangre\perfiles\jeison .jpeg" alt="Bendito">
+            </div>
+            <h3>Jason Flores | BENDITO TATTOO</h3>
+            <p>Artista | Estudiante Paramédico</p>
+            <a href="https://wa.me/593987429334" target="_blank" class="btn-contacto-artista">CONTACTAR A BENDITO</a>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Estilos específicos para que combinen con el fondo claro y estilo GTA */
+    .perfiles-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 20px;
+    }
+
+    .perfil-card {
+        background: #918e8e94; /* Fondo blanco para que resalte en el fondo claro */
+        border: 5px solid #0329ff;
+        padding: 20px;
+        width: 320px;
+        box-shadow: 12px 12px 0px var(--gta-verde); /* Sombra sólida estilo comic */
+        transition: transform 0.3s ease;
+    }
+
+    .perfil-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 12px 12px 0px var(--gta-amarillo);
+    }
+
+    .perfil-img-container {
+        width: 100%;
+        height: 300px;
+        overflow: hidden;
+        border: 4px solid #1a1a1a;
+        margin-bottom: 15px;
+    }
+
+    .perfil-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* Efecto sutil de GTA: un poco más de contraste */
+        filter: contrast(1.1) saturate(1.1);
+    }
+
+    .perfil-card h3 {
+        /* El estilo Pricedown ya viene heredado del h3 global que configuramos */
+        margin: 10px 0;
+        font-size: 1.5rem !important;
+        line-height: 1.2;
+    }
+
+    .perfil-card p {
+        font-family: 'Oswald', sans-serif;
+        color: #000000;
+        font-weight: bold;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .btn-contacto-artista {
+        display: block;
+        background: #1a1a1a;
+        color: #ffffff;
+        text-decoration: none;
+        padding: 12px;
+        font-family: 'Oswald', sans-serif;
+        font-weight: bold;
+        letter-spacing: 1px;
+        border: 2px solid transparent;
+        transition: 0.3s;
+    }
+
+    .btn-contacto-artista:hover {
+        background: var(--gta-verde);
+        color: #000;
+        border-color: #000;
+    }
+    #asesoria h2 {
+    font-family: 'UnifrakturMaguntia', cursive !important;
+    color: #000000 !important; /* Letras Negras */
+    font-size: clamp(2.2rem, 8vw, 3.8rem) !important;
+    text-transform: none !important;
+    -webkit-text-stroke: 1.5px #ffffff; /* Borde blanco */
+    filter: drop-shadow(3px 3px 0px rgba(0,0,0,0.5));
+    border-bottom: none !important; /* Quita la raya verde para mantener el estilo limpio */
+    margin-bottom: 25px;
+    display: block !important;
+}
+</style>
+
+    <section id="asesoria">
+        <div class="gta-sa-card">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+    .lettering-style {
+        font-family: 'Pacifico', cursive;
+        font-size: 2.5rem; /* Ajusta el tamaño según tu diseño */
+        color: #2c3e50;    /* Un tono elegante, puedes cambiarlo */
+        text-align: center;
+        font-weight: normal;
+        margin: 20px 0;
+        /* Suave degradado para dar efecto de tinta (opcional) */
+        background: linear-gradient(45deg, #2c3e50, #3498db);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style>
+
+<h2 class="lettering-style">Asesoría & Cotización</h2>
+            <input type="text" id="nombre" class="entrada-form-sa" placeholder="NOMBRE DEL SUJETO">
+            <input type="text" id="idea" class="entrada-form-sa" placeholder="IDEA DEL TATUAJE">
+            <input type="tel" id="telefono" class="entrada-form-sa" placeholder="TU WHATSAPP">
+            <button class="btn-enviar-sa" onclick="enviarWhatsApp()">ENVIAR CONSULTA</button>
+        </div>
+    </section>
+    <section id="ubicacion">
+    <h2>Ubicación Quito</h2>
+    <p style="color: #8b8787; margin-bottom: 15px; font-weight: bold; text-align: center;">
+        Dirección del estudio: Avenida la Coruña y Manuel iturrey edificio iturrey local número 2 planta baja ;
+    </p>
+    
+    <div class="mapa-container" style="filter: none; height: 450px; border: 5px solid #000000; box-shadow: 10px 10px 0px rgba(0,0,0,0.2);"> 
+    <iframe 
+src="https://www.google.com/maps/embed?pb=!4v1715876543210!6m8!1m7!1s-p3u0Y7p2hWpG9X-X_q0wA!2m2!1d-0.198897!2d-78.482454!3f280.5!4f0!5f0.7820865974627469"
+        width="100%" 
+        height="100%" 
+        style="border:0; display: block;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+</section>
+    <style>
+    /* Usamos un reset local para que no afecte al resto de la web */
+    .tinta-sangre-wrapper {
+        width: 100%;
+        display: block; /* Asegura que se comporte como un bloque independiente */
+        margin: 40px 0; /* Espacio arriba y abajo para que no toque tus imágenes */
+        clear: both;    /* Evita que elementos flotantes se peguen */
+        background-color: 887e7e79;
+    }
+
+    .tinta-sangre-container {
+        padding: 60px 20px;
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .tinta-sangre-content {
+        max-width: 900px;
+        width: 100%;
+        text-align: center;
+        border: 1px solid #333;
+        padding: 40px;
+        background: linear-gradient(145deg, #8884849a, #000000);
+        box-shadow: 0 10px 30px rgba(255, 13, 13, 0.5);
+        color: #e0e0e0;
+    }
+
+    .tinta-sangre-content h2 {
+        color: #d4af37;
+        font-size: 2.5rem;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        letter-spacing: 3px;
+        line-height: 1.2;
+    }
+
+    .tinta-sangre-content h3 {
+        color: #d4af37;
+        font-size: 1.4rem;
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+
+    .subtitle-ts {
+        font-style: italic;
+        color: #ff0000d0;
+        margin-bottom: 30px;
+        display: block;
+    }
+
+    .tinta-sangre-grid {
+        display: flex;
+        gap: 30px;
+        margin-top: 40px;
+        text-align: left;
+    }
+
+    .artist-box {
+        flex: 1;
+        padding: 25px;
+        border-top: 2px solid #d4af37;
+        background: rgba(255,255,255,0.03);
+    }
+
+    .artist-box p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* Ajustes para Celulares */
+    @media (max-width: 768px) {
+        .tinta-sangre-grid {
+            flex-direction: column;
+        }
+        
+        .tinta-sangre-content {
+            padding: 25px 15px;
+        }
+
+        .tinta-sangre-content h2 {
+            font-size: 1.8rem;
+        }
+    }
+</style>
+
+<div class="tinta-sangre-wrapper">
+    <section class="tinta-sangre-container">
+        <div class="tinta-sangre-content">
+            <h2>Tinta Sangre</h2>
+            <span class="subtitle-ts">Tattoo Studio - Cultura Chicana & Corazón Popular</span>
+            
+            <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 20px;">
+                Fundado en 2025, somos la unión de dos historias de migración y arte. 
+                Transformamos la resistencia del barrio y la pasión por el estilo chicano en piezas eternas.
+            </p>
+
+            <div class="tinta-sangre-grid">
+                <div class="artist-box">
+                    <h3>Jason Flores</h3>
+                    <p>Forjado artísticamente entre el graffiti de Benidorm y el muralismo europeo. Especialista en <strong>luz y sombra</strong>, inspirado por la vida del barrio y la estética clásica de las cholas.</p>
+                </div>
+
+                <div class="artist-box">
+                    <h3>Luis Acosta</h3>
+                    <p>Ilustrador de profesión inspirado por el <strong>Brown Pride</strong> de Los Ángeles. Su arte captura la lucha, la resistencia y la fuerza visual de la cultura latina callejera.</p>
+                </div>
+            </div>
+
+            <p style="margin-top: 40px; font-weight: bold; color: #d4af37; border-top: 1px solid #333; padding-top: 25px;">
+                Desde 2023, compartiendo una misma pasión: la piel y la historia.
+            </p>
+        </div>
+    </section>
+</div>
+
+    <section id="galeria">
+        <h2>Galería de Arte</h2>
+        <div class="galeria-grid">
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.42 PM.jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.43 PM (1).jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.43 PM.jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.44 PM (1).jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.44 PM (2).jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.44 PM (3).jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.44 PM (4).jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.44 PM.jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.45 PM (1).jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.45 PM.jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.46 PM (1).jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.46 PM (2).jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.46 PM (3).jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.46 PM.jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.47 PM (1).jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.47 PM (2).jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.47 PM (3).jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.47 PM.jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.48 PM (1).jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.48 PM (2).jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.48 PM (3).jpeg"></div>
+            <div class="galeria-item"><img src="tintasangre\luis\WhatsApp Image 2026-02-02 at 9.11.48 PM.jpeg"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="respect-text">MISSION PASSED!</p>
+        <p><b>TINTA SANGRE STUDIO</b></p>
+        <p>Quito, Ecuador</p>
+    </footer>
+    <style>
+    .pagos-container {
+        padding: 40px 20px;
+        background: #000;
+        border-top: 4px solid var(--gta-amarillo);
+        text-align: center;
+    }
+
+    .pagos-grid {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+
+    .pago-item {
+        background: rgba(255, 255, 255, 0.05);
+        border: 2px solid #333;
+        padding: 15px;
+        border-radius: 8px;
+        width: 120px;
+        transition: transform 0.3s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .pago-item:hover {
+        transform: scale(1.1);
+        border-color: var(--gta-verde);
+    }
+
+    .pago-item img {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+        margin-bottom: 10px;
+    }
+
+    .pago-item span {
+        font-family: 'Oswald', sans-serif;
+        font-size: 0.9rem;
+        color: #fff;
+    }
+
+    @media (max-width: 480px) {
+        .pagos-grid { gap: 15px; }
+        .pago-item { width: 90px; padding: 10px; }
+        .pago-item img { width: 40px; height: 40px; }
+    }
+    .firma-web {
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    padding: 8px 0;
+}
+    
+</style>
+
+<div class="firma-web">
+    Hecho por <strong>INVENTO WEB</strong> | Contáctanos 0983196298
+</div>
+
+<section class="pagos-container">
+    <h2 class="titulo-pagos">Formas de Pago</h2>
+    
+    <div class="pagos-grid">
+        <div class="pago-item">
+            <img src="tintasangre\f5f82af6e493d255169b12e2665ceb77.jpg" alt="Banco Pichincha">
+            <span>PICHINCHA</span>
+        </div>
+        
+        <div class="pago-item">
+            <img src="tintasangre\images (1).jfif" alt="Deuna">
+            <span>DEUNA!</span>
+        </div>
+
+        <div class="pago-item">
+            <img src="https://cdn-icons-png.flaticon.com/512/2489/2489756.png" alt="Efectivo" style="filter: invert(1);">
+            <span>EFECTIVO</span>
+        </div>
+    </div>
+</section>
+
+    <script>
+    const btnMenu = document.getElementById('btnMenu');
+    const navMenu = document.getElementById('navMenu');
+    
+    btnMenu.addEventListener('click', toggleMenu);
+    
+    function toggleMenu() {
+        navMenu.classList.toggle('active');
+        btnMenu.innerText = navMenu.classList.contains('active') ? 'CERRAR' : 'MENU';
+    }
+
+    function enviarWhatsApp() {
+        const nombre = document.getElementById('nombre').value;
+        const idea = document.getElementById('idea').value;
+        const tel = document.getElementById('telefono').value;
+        
+        // Esta línea obtiene el número del artista desde el selector HTML
+        const numeroArtista = document.getElementById('artista-selector').value;
+
+        if(!nombre || !idea) { 
+            alert("MISION FALLIDA: COMPLETA LOS DATOS."); 
+            return; 
+        }
+
+        const mensaje = `Hola Tinta Sangre! Me llamo ${nombre}. Mi número es ${tel}. Me gustaría cotizar un tatuaje: ${idea}`;
+        
+        // Ahora la URL usa 'numeroArtista' en lugar de un número fijo
+        window.open(`https://wa.me/${numeroArtista}?text=${encodeURIComponent(mensaje)}`, '_blank');
+    }
+</script>
+    </script>
+    <script>
+    const carousel = document.getElementById('carousel');
+    const items = document.querySelectorAll('.item');
+    let currdeg = 0;
+    let autoRotate;
+    let isDragging = false;
+    let startX;
+
+    function updateFocus() {
+        const index = Math.round(currdeg / -60) % 6;
+        const positiveIndex = index < 0 ? index + 6 : index;
+        items.forEach((item, i) => {
+            item.classList.remove('focus');
+            if(i === positiveIndex) {
+                item.style.setProperty('--rot', `${i * 60}deg`);
+                item.classList.add('focus');
+            }
+        });
+    }
+
+    // Función de rotación automática
+    function startAutoRotate() {
+        autoRotate = setInterval(() => {
+            currdeg -= 60;
+            carousel.style.transform = `rotateY(${currdeg}deg)`;
+            updateFocus();
+        }, 1000); // Rota cada 3 segundos
+    }
+
+    function stopAutoRotate() {
+        clearInterval(autoRotate);
+    }
+
+    // Lógica de arrastre (Mouse y Táctil)
+    const initDrag = (e) => {
+        stopAutoRotate();
+        isDragging = true;
+        startX = e.pageX || e.touches[0].pageX;
+        carousel.style.transition = "none";
+    };
+
+    const doDrag = (e) => {
+        if (!isDragging) return;
+        const x = e.pageX || e.touches[0].pageX;
+        const diff = (x - startX) * 0.5;
+        currdeg += diff;
+        carousel.style.transform = `rotateY(${currdeg}deg)`;
+        startX = x;
+        updateFocus();
+    };
+
+    const endDrag = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        carousel.style.transition = "transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)";
+        currdeg = Math.round(currdeg / 60) * 60; // Ajuste perfecto al soltar
+        carousel.style.transform = `rotateY(${currdeg}deg)`;
+        updateFocus();
+        setTimeout(startAutoRotate, 2000); // Reanuda la rotación después de 2 seg
+    };
+
+    // Eventos
+    carousel.addEventListener('mousedown', initDrag);
+    carousel.addEventListener('touchstart', initDrag, {passive: true});
+    window.addEventListener('mousemove', doDrag);
+    window.addEventListener('touchmove', doDrag, {passive: true});
+    window.addEventListener('mouseup', endDrag);
+    window.addEventListener('touchend', endDrag);
+
+    // Iniciar
+    updateFocus();
+    startAutoRotate();
+</script>
+</body>
+</html>
